@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подготовка к вступительному испытанию · АФК · МГУСиТ</title>
+<meta name="description" content="Справочник и тренажёр на 300 вопросов для подготовки к вступительному тестированию по направлению 49.04.02 Адаптивная физическая культура.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <div class="ident">
+      <span class="eyebrow">ГАОУ ВО МГУСиТ · 49.04.02</span>
+      <h1>Вступительное испытание<span class="dim"> · адаптивная физическая культура</span></h1>
+    </div>
+    <dl class="vitals">
+      <div><dt>Формат</dt><dd>тест</dd></div>
+      <div><dt>Вопросов</dt><dd>30</dd></div>
+      <div><dt>Время</dt><dd>60 мин</dd></div>
+      <div><dt>Порог</dt><dd>50 / 100</dd></div>
+    </dl>
+  </div>
+  <nav class="tabs wrap" role="tablist">
+    <button class="tab is-on" data-view="drill" role="tab">Тренажёр</button>
+    <button class="tab" data-view="ref" role="tab">Справочник</button>
+    <button class="tab" data-view="cheat" role="tab">Шпаргалки</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ТРЕНАЖЁР -->
+  <section id="view-drill" class="view">
+    <div id="setup" class="panel">
+      <p class="lede">Банк из <strong>300 вопросов</strong> по программе испытания. Экзаменационный набор собирается в тех же пропорциях, что на реальном тесте: 12 с выбором ответа, 14 на вставку слова, 2 на последовательность, 2 на сопоставление.</p>
+
+      <div class="field">
+        <span class="flabel">Набор</span>
+        <div class="chips" id="mode-chips">
+          <button class="chip is-on" data-mode="exam">Экзамен · 30 вопросов, 60 минут</button>
+          <button class="chip" data-mode="short">Разминка · 10 вопросов</button>
+          <button class="chip" data-mode="long">Марафон · 60 вопросов</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="flabel">Раздел</span>
+        <div class="chips" id="topic-chips"></div>
+      </div>
+
+      <div class="field">
+        <span class="flabel">Тип заданий</span>
+        <div class="chips" id="type-chips">
+          <button class="chip is-on" data-type="all">Все типы</button>
+          <button class="chip" data-type="mc">Выбор ответа</button>
+          <button class="chip" data-type="fill">Вставка слова</button>
+          <button class="chip" data-type="seq">Последовательность</button>
+          <button class="chip" data-type="match">Сопоставление</button>
+        </div>
+      </div>
+
+      <button id="start" class="go">Начать</button>
+      <p class="note" id="pool-note"></p>
+    </div>
+
+    <div id="runner" class="runner" hidden>
+      <aside class="protocol">
+        <div class="proto-head">
+          <span class="eyebrow">Протокол</span>
+          <span class="clock" id="clock">—</span>
+        </div>
+        <ol class="marks" id="marks"></ol>
+        <button class="quit" id="quit">Прервать</button>
+      </aside>
+
+      <div class="stage">
+        <div class="qmeta">
+          <span class="qnum" id="qnum"></span>
+          <span class="qtype" id="qtype"></span>
+          <span class="qpts" id="qpts"></span>
+        </div>
+        <h2 class="qtext" id="qtext"></h2>
+        <div id="qbody"></div>
+        <div class="verdict" id="verdict" hidden></div>
+        <div class="controls">
+          <button id="check" class="go">Ответить</button>
+          <button id="next" class="go ghost" hidden>Дальше</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="result" class="panel" hidden></div>
+  </section>
+
+  <!-- СПРАВОЧНИК -->
+  <section id="view-ref" class="view" hidden>
+    <div class="reflayout">
+      <nav class="toc" id="toc"></nav>
+      <article class="refbody" id="refbody"></article>
+    </div>
+  </section>
+
+  <!-- ШПАРГАЛКИ -->
+  <section id="view-cheat" class="view" hidden>
+    <div id="cheatbody"></div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>Материал составлен по программе вступительного испытания МГУСиТ (набор 2026) и стандартным учебникам: Евсеев, Шапкова, Попов, Дубровский. Формулировки реальных заданий вузом не публикуются — тренажёр воспроизводит структуру и типы, а не точный текст.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
